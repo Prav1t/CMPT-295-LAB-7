@@ -1,0 +1,12 @@
+Question 1:
+
+gcc -no-pie -o tests lab7.S lab7c.c tests.c && ./tests
+ 
+gcc -O2 -no-pie -o timing lab7.S lab7c.c timing.c && ./timing
+
+Question 2:
+
+The C implementations were faster than the hand-written assembly because GCC with -O2 auto-vectorizes the loops,
+while our assembly does one element at a time. dot_c (0.36 ns/elt) was about 2x faster than dot (0.80 ns/elt),
+and dot_struct_c (0.48 ns/elt) was about 2x faster than dot_struct (0.96 ns/elt). 
+The struct versions were slightly slower than the separate array versions, likely due to slightly less cache-friendly access patterns.
